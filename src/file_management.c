@@ -7,10 +7,7 @@ CS 2600
 #include <stdio.h>
 #include <stdbool.h>
 #include "AccountManagement.h"
-
-
-// IMPLEMENT ERRNO
-
+#include <errno.h>
 
 // file management: save and load account information from files
 
@@ -21,8 +18,8 @@ void saveAccounts(const Account accounts[], int count)
     FILE *file = fopen("accounts.txt", "w");
 
     // case if file does not exist
-    if (file == NULL){
-        printf("File does not exist, try again.\n");
+    if (file == NULL) {
+        perror("Could not open accounts.txt for writing");
         return;
     }
 
@@ -49,7 +46,11 @@ int loadAccounts(Account accounts[])
 
     // check if file opened
     if (file == NULL) {
-    return 0;
+        if (errno == ENOENT) {
+            return 0;  // first run, no saved file yet
+        }
+        perror("Could not open accounts.txt");
+        return -1;
     }
 
     // read accs until the array is full or reading fails.

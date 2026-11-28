@@ -103,6 +103,10 @@ int main()
     Account accounts[MAX_ACCOUNTS];
     int count = loadAccounts(accounts);
 
+    if (count < 0) {
+        return 1;  // loading failed, loadAccounts already reported the error (returned -1).
+    }
+
     printf("Welcome to the Banking Simulator\nBy Ethan Caoile, Micah Kang, Ricky Paque, Aris Sarkisian, and Felix Zheng\n");
 
     int quit = 0; 
