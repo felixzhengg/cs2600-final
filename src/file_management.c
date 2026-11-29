@@ -8,6 +8,7 @@ CS 2600
 #include <stdbool.h>
 #include "AccountManagement.h"
 #include <errno.h>
+#include <limits.h> // for overflow check for long long
 
 // file management: save and load account information from files
 
@@ -28,7 +29,9 @@ void saveAccounts(const Account accounts[], int count)
         fprintf(file, "User %d:\n", i + 1);
         fprintf(file, "Account Number: %d\n", accounts[i].accountNumber);
         fprintf(file, "Name of user: %s\n", accounts[i].name);
-        fprintf(file, "User balance: %lld\n", accounts[i].balanceCents);
+        fprintf(file, "User balance: $%lld.%02lld\n",
+        accounts[i].balanceCents / 100,
+        accounts[i].balanceCents % 100);
         fprintf(file, "\n");
     }
 
@@ -58,20 +61,33 @@ int loadAccounts(Account accounts[])
     
         int result; // store how many account fields successfully read for current acc
 
+        long long dollars;
+        int cents;
+
         result = fscanf(file,
                 "\nUser %*d:\n" // skip whitespace between records before matching user
                 "Account Number: %d\n"
                 "Name of user: %99[^\n]\n"
-                "User balance: %lld",
+                "User balance: $%lld.%2d",
                 &temporaryAccount.accountNumber,
                 temporaryAccount.name,
-                &temporaryAccount.balanceCents);
+                &dollars,
+                &cents);
 
         // stop loop if reading failed
-        if (result != 3) {
+        if (result != 4) {
             break;
         }
-    
+        
+        // ensure balance is valid and does not overflow long long
+        if (dollars < 0 || cents < 0 || cents > 99 ||
+            dollars > (LLONG_MAX - cents) / 100) {
+            fprintf(stderr, "Invalid balance in accounts.txt.\n");
+            break;
+        }
+
+        temporaryAccount.balanceCents = dollars * 100 + cents;
+
         // store temporary acc in accounts array
         accounts[count] = temporaryAccount;
 

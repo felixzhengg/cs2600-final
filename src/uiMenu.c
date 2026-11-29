@@ -31,7 +31,7 @@ static void accountMenu(Account accounts[], int *count)
     for (;;)
     {
         int choice;
-        printf("\n1. Create account\n2. View account\n3. Back\n");
+        printf("\n1. Create account\n2. View account\n3. View all current accounts\n4. Back\n");
         int result = readInteger("Option: ", &choice);
         if (result == -1)
         {
@@ -53,6 +53,22 @@ static void accountMenu(Account accounts[], int *count)
             viewAccount(accounts, *count);
             break;
         case 3:
+            printf("\n===== All Current Accounts =====\n");
+            
+            if (*count == 0) {
+                printf("No accounts yet.\n");
+            }
+
+            for (int i = 0; i < *count; i++) {
+                printf("User %d:\n", i + 1);
+                printf("Account Number: %d\n", accounts[i].accountNumber);
+                printf("Name of user: %s\n", accounts[i].name);
+                printf("User balance: $%lld.%02lld\n\n",
+                    accounts[i].balanceCents / 100,
+                    accounts[i].balanceCents % 100);
+            }
+            break;
+        case 4:
             return;
         default:
             printf("Not an option.\n");
@@ -122,8 +138,8 @@ static void historyMenu(const Account accounts[], int count)
 
 static void printMenu()
 {
-    printf("\nSelect Option:\n");
-    printf("1. Account\n");
+    printf("\n===== Select Option =====\n");
+    printf("1. Account (Create/View)\n");
     printf("2. Deposit\n");
     printf("3. Withdraw\n");
     printf("4. Transfer\n");
@@ -141,7 +157,11 @@ int main()
         return 1; // loading failed, loadAccounts already reported the error (returned -1).
     }
 
-    printf("Welcome to the Banking Simulator\nBy Ethan Caoile, Micah Kang, Ricky Paque, Aris Sarkisian, and Felix Zheng\n");
+    printf("\n\n========================================\n");
+    printf("   Welcome to the Banking Simulator\n");
+    printf("========================================\n");
+    printf("Made by: Ethan Caoile, Micah Kang, Ricky Paque,\n");
+    printf("Aris Sarkisian, and Felix Zheng\n\n");
 
     int quit = 0;
 
