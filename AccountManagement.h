@@ -9,7 +9,8 @@ CS 2600
 
 #define MAX_ACCOUNTS 100
 
-typedef struct {
+typedef struct
+{
     int accountNumber;
     char name[100];
     long long balanceCents;

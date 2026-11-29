@@ -1,6 +1,6 @@
-/* 
+/*
 Group 10
-Aris Sarkisian, Ethan Caoile, Felix Zheng, Micah Kang, Ricky Paque 
+Aris Sarkisian, Ethan Caoile, Felix Zheng, Micah Kang, Ricky Paque
 CS 2600
 */
 #include <stdio.h>
@@ -10,8 +10,10 @@ CS 2600
 
 int findAccount(const Account accounts[], int count, int accountNumber)
 {
-    for (int i = 0; i < count; i++) {
-        if (accounts[i].accountNumber == accountNumber) {
+    for (int i = 0; i < count; i++)
+    {
+        if (accounts[i].accountNumber == accountNumber)
+        {
             return i;
         }
     }
@@ -20,26 +22,32 @@ int findAccount(const Account accounts[], int count, int accountNumber)
 
 int createAccount(Account accounts[], int *count)
 {
-    if (*count >= MAX_ACCOUNTS) {
+    if (*count >= MAX_ACCOUNTS)
+    {
         printf("Account limit reached.\n");
         return 0;
     }
     int highestNumber = 1000;
-    for (int i = 0; i < *count; i++) {
-        if (accounts[i].accountNumber > highestNumber) {
+    for (int i = 0; i < *count; i++)
+    {
+        if (accounts[i].accountNumber > highestNumber)
+        {
             highestNumber = accounts[i].accountNumber;
         }
     }
-    if (highestNumber == INT_MAX) {
+    if (highestNumber == INT_MAX)
+    {
         printf("No more account numbers are available.\n");
         return 0;
     }
     Account account;
     if (readLine("Enter account holder's name: ", account.name,
-                 sizeof(account.name)) != 1) {
+                 sizeof(account.name)) != 1)
+    {
         return 0;
     }
-    if (account.name[0] == '\0') {
+    if (account.name[0] == '\0')
+    {
         printf("Name cannot be blank.\n");
         return 0;
     }
@@ -54,11 +62,13 @@ int createAccount(Account accounts[], int *count)
 void viewAccount(const Account accounts[], int count)
 {
     int number;
-    if (readInteger("Enter account number: ", &number) != 1) {
+    if (readInteger("Enter account number: ", &number) != 1)
+    {
         return;
     }
     int index = findAccount(accounts, count, number);
-    if (index == -1) {
+    if (index == -1)
+    {
         printf("Account not found.\n");
         return;
     }

@@ -34,7 +34,8 @@ int deposit(Account *account, long long amountCents)
     account->balanceCents = account->balanceCents + amountCents;
 
     if (!recordTransaction(account->accountNumber, "DEPOSIT", amountCents,
-                           account->balanceCents)) {
+                           account->balanceCents))
+    {
         printf("Warning: deposit completed, but history could not be saved.\n");
     }
 
@@ -65,7 +66,8 @@ int withdraw(Account *account, long long amountCents)
     account->balanceCents = account->balanceCents - amountCents;
 
     if (!recordTransaction(account->accountNumber, "WITHDRAW", amountCents,
-                           account->balanceCents)) {
+                           account->balanceCents))
+    {
         printf("Warning: withdrawal completed, but history could not be saved.\n");
     }
 
@@ -112,7 +114,8 @@ int transfer(Account *sender, Account *receiver, long long amountCents)
                                  amountCents, sender->balanceCents);
     int received = recordTransaction(receiver->accountNumber, "TRANSFER_IN",
                                      amountCents, receiver->balanceCents);
-    if (!sent || !received) {
+    if (!sent || !received)
+    {
         printf("Warning: transfer completed, but history could not be fully saved.\n");
     }
     return 1;
